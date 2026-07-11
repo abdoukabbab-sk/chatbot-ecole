@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbot ISIM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="header">
+    🎓 Chatbot ISIM
+</div>
+
+<div class="chat">
+
+    <div class="menu">
+        1 - Inscription<br>
+        2 - Horaires<br>
+        3 - Contact<br>
+        4 - Formations<br>
+        5 - Tarifs
+    </div>
+
+    <div class="box">
+
+        {% if user_message %}
+        <div class="user">
+            {{ user_message }}
+        </div>
+        {% endif %}
+
+        {% if response %}
+        <div class="bot">
+            {{ response }}
+        </div>
+        {% endif %}
+
+    </div>
+
+    <form method="POST" class="input">
+        <input type="text" name="message" placeholder="Tape 1 à 5..." required>
+        <button type="submit">Envoyer</button>
+    </form>
+
+</div>
+
+</body>
+</html>
